@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>For Madina 💖 Super Pro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: radial-gradient(circle, #ff4d6d, #1a001f);
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+/* LOADING */
+#loading {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    animation: fadeOut 2s forwards;
+    animation-delay: 2s;
+}
+
+@keyframes fadeOut {
+    to {opacity: 0; visibility: hidden;}
+}
+
+/* MAIN */
+.container {
+    margin-top: 100px;
+    animation: fadeIn 2s ease;
+}
+
+h1 {
+    font-size: 55px;
+    text-shadow: 0 0 20px #ff4d6d;
+}
+
+button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 40px;
+    font-size: 18px;
+    background: white;
+    color: #ff4d6d;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* CARD */
+.card {
+    display: none;
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    backdrop-filter: blur(10px);
+    animation: fadeIn 2s;
+}
+
+p {
+    line-height: 1.6;
+}
+
+/* LANG */
+.lang {
+    margin-top: 20px;
+    font-size: 18px;
+    animation: glow 2s infinite;
+}
+
+@keyframes glow {
+    0% {text-shadow: 0 0 5px white;}
+    50% {text-shadow: 0 0 20px pink;}
+    100% {text-shadow: 0 0 5px white;}
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* HEARTS */
+.heart {
+    position: absolute;
+    color: red;
+    animation: fall 6s linear infinite;
+}
+
+@keyframes fall {
+    0% {transform: translateY(-10%);}
+    100% {transform: translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading">💖 Loading Love...</div>
+
+<div class="container">
+    <h1>Salom Madina 💖</h1>
+    <p>Nu siz uchun marhamat 👇</p>
+
+    <button onclick="openLove()">Ochish 💌</button>
+
+    <div class="card" id="card">
+
+        <p>🌹 Hayotingda borliging uchun minnatdorman</p>
+        <p>🌹 Sen mening eng katta motivatsiyamsan</p>
+        <p>🌹 Sen bilan hamma narsa chiroyli</p>
+        <p>🌹 Tabassuming dunyodagi eng zo‘ri</p>
+        <p>🌹 Sen bo‘lmasang hamma narsa bo‘sh</p>
+        <p>🌹 Sening baxting men uchun muhim</p>
+        <p>🌹 Har doim yoningda bo‘lishni xohlayman</p>
+        <p>🌹 Sen mening eng qadrli insonimsan</p>
+
+        <div class="lang">
+            ❤️ I love you | Je t’aime | Te amo | Seni sevaman | Я тебя люблю
+        </div>
+
+    </div>
+</div>
+
+<script>
+function openLove() {
+    document.getElementById("card").style.display = "block";
+}
+
+/* HEARTS */
+function heart() {
+    const h = document.createElement("div");
+    h.classList.add("heart");
+    h.innerHTML = "❤️";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDuration = (3 + Math.random() * 5) + "s";
+    document.body.appendChild(h);
+
+    setTimeout(() => h.remove(), 6000);
+}
+
+setInterval(heart, 200);
+</script>
+
+</body>
+</html>
